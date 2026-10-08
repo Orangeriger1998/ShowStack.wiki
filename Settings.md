@@ -47,7 +47,7 @@ Everything ShowStack writes, apart from `showstack.json`, is in **`%LOCALAPPDATA
 | `inventory.json` | The last scan: tools found and servers detected |
 | `started.json` | Which process ShowStack started for each server, so it can recognise and restart it |
 | `hidden.json` | Servers you hid |
-| `widget.json` | Window position |
+| `widget.json` | Window position, folded sections, and the All / Running choice |
 | `widget.log` | Errors, if any |
 | `<project>-<server>.out.log`, `.err.log` | Output of servers ShowStack started |
 

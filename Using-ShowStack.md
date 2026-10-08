@@ -15,9 +15,14 @@ left it. Only one copy runs at a time.
 
 ## The window, top to bottom
 
+**Folding.** Every section heading (TOOLS, SERVICES, SERVERS, OTHER LOCAL SERVERS) and every project has the same
+arrow at its far left: **&#9662;** open, **&#9656;** folded. Click the heading to fold or unfold it. A folded heading
+still shows a summary, such as *(25 found, 1 need a look)* or *(2 of 28 running)*. ShowStack remembers which sections
+you folded, the **All | Running** choice and the window position the next time it opens.
+
 ### Header
 
-Your app icon, the name, and a summary such as *Checked 2:04 PM - 24 tools, 2 of 8 servers running*, plus
+The ShowStack icon (also on the taskbar), the name, and a summary such as *Checked 2:04 PM - 24 tools, 2 of 8 servers running*, plus
 *N need attention* when something is red. The **-** button minimizes, the **x** button closes.
 
 ### Splash
@@ -34,6 +39,7 @@ A small box for each developer tool found on the computer. Hover a box to see it
 - Click **Git Bash**, **VS Code**, **Visual Studio** and other apps to open them.
 - A red box is a required tool that is missing. Click it, confirm, and ShowStack installs it in a window you can
   watch.
+- Click the **TOOLS** heading to fold the boxes away when you don't need them.
 - **Rescan tools** (top right) looks again. Tools are scanned on the first run and whenever you click this; install
   or remove a tool, then rescan.
 
@@ -49,9 +55,17 @@ launches it and waits up to two minutes); yellow *starting* while it boots; red 
 
 Every localhost server ShowStack found in your project code, grouped by project.
 
-**Project rows** (bold, with a triangle):
+The **All | Running** switch next to the SERVERS heading chooses what is listed:
 
-- click the row to expand or collapse it. A project opens by default when one of its servers is running, has a
+- **All**: every project, each folded or open as you left it;
+- **Running**: only projects with something running (or a problem), opened, showing only those servers. A line at
+  the bottom says how many idle projects are hidden.
+
+The switch only changes the view. It never starts or stops anything.
+
+**Project rows** (bold, with the arrow at the left):
+
+- click the row to open or fold it. A project opens by default when one of its servers is running, has a
   problem, or was registered by Claude Code;
 - the light is green if anything in it runs, red if anything has a problem, otherwise yellow;
 - *2 of 3 running* counts its servers;

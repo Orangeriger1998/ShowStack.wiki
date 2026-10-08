@@ -10,9 +10,11 @@
   ```
 - If Windows warns about the launcher, run `Install.ps1` again; it unblocks the downloaded files.
 
-## The window is off-screen
+## The window is off-screen, or a section seems empty
 
-Delete `%LOCALAPPDATA%\ShowStack\widget.json` and reopen ShowStack. It starts at the top-right corner again.
+A section with a **&#9656;** arrow is folded; click its heading. If SERVERS shows only a few projects, the switch is
+on **Running**; choose **All**. To reset the window completely, delete `%LOCALAPPDATA%\ShowStack\widget.json` and
+reopen ShowStack: it starts at the top-right corner with every section open.
 
 ## My project is missing
 
