@@ -63,6 +63,9 @@ The **All | Running** switch next to the SERVERS heading chooses what is listed:
 
 The switch only changes the view. It never starts or stops anything.
 
+<p align="center"><img src="https://raw.githubusercontent.com/Orangeriger1998/ShowStack/main/assets/screenshots/running.png" width="400" alt="ShowStack with the tools folded and the Running view selected"></p>
+<p align="center"><i>Tools and Other local servers folded, Running selected: only what is up is listed.</i></p>
+
 **Project rows** (bold, with the arrow at the left):
 
 - click the row to open or fold it. A project opens by default when one of its servers is running, has a
