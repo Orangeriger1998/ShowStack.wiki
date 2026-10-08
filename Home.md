@@ -15,6 +15,8 @@ folders and shows, in one place:
 - every **developer tool** you have installed (languages, package managers, Git, Docker, cloud CLIs, databases,
   editors, AI coding tools) with its version;
 - **Docker**, and whether its engine is running;
+- your **local AI models**: Ollama, LM Studio or llama.cpp installed, and whether the model server is up and on
+  which port, with Start and Restart;
 - every **localhost server your code can start**, grouped by project, with a light that says whether it is running
   and a button to start, restart or set it up;
 - any **other dev server** listening on a port that it does not recognise;
@@ -43,6 +45,7 @@ terminal.
 | [[How Servers Are Found|How-Servers-Are-Found]] | Which folders are scanned, what files are read, ports, start/restart rules |
 | [[Settings]] | Every option in `showstack.json`, and where ShowStack keeps its state |
 | [[Claude Code|Claude-Code]] | How ShowStack works with Claude Code's preview servers and project list |
+| [[Local AI Models|Local-AI-Models]] | Showing Ollama, LM Studio and llama.cpp, and starting or restarting the model server |
 | [[Privacy and Safety|Privacy-and-Safety]] | Exactly what it reads, writes, runs, stops and never touches |
 | [[Troubleshooting]] | Common problems and fixes |
 
@@ -53,5 +56,5 @@ terminal.
 | Platform | Windows 10 / 11 (PowerShell 5.1 + WPF, built in) |
 | Install | Copy the folder, run `Install.ps1` |
 | Network | None, except installs you confirm |
-| Detects | 95 tools; Vite, Next.js, Nuxt, Astro, Angular, CRA, webpack, Storybook, Wrangler, Expo, Node/tsx servers, Django, uvicorn/FastAPI, Flask, aiohttp, `http.server`, docker-compose, ASP.NET, Claude Code `launch.json` |
+| Detects | 97 tools, including Ollama, LM Studio and llama.cpp; local model servers (Ollama, LM Studio, llama.cpp, KoboldCpp); Vite, Next.js, Nuxt, Astro, Angular, CRA, webpack, Storybook, Wrangler, Expo, Node/tsx servers, Django, uvicorn/FastAPI, Flask, aiohttp, `http.server`, docker-compose, ASP.NET, Claude Code `launch.json` |
 | License | MIT |

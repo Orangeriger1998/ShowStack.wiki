@@ -23,7 +23,8 @@ that touches your files, processes or the network.
 - **Which programs are installed**: the program names in your `PATH` folders, and the version each catalog tool prints.
 - **Which programs are listening on ports**, and their command lines, to tell servers apart.
 
-It does not read `.env` files, secrets, documents, browser data, or Claude Code conversations.
+It does not read `.env` files, secrets, documents, browser data, Claude Code conversations, or model files, and it
+never calls a local model's API.
 
 ## What it writes
 

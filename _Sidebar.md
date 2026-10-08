@@ -11,6 +11,7 @@
 - [[How Servers Are Found|How-Servers-Are-Found]]
 - [[Settings]]
 - [[Claude Code|Claude-Code]]
+- [[Local AI Models|Local-AI-Models]]
 - [[Privacy and Safety|Privacy-and-Safety]]
 - [[Troubleshooting]]
 

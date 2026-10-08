@@ -85,8 +85,9 @@ hidden, the SERVERS heading says how many; right-click the heading and choose *S
 
 ### Other local servers
 
-Programs from developer runtimes (Node, Python, .NET, Java, Bun, Deno, Ruby, PHP...) that are listening on a port but
-do not belong to any server ShowStack knows. Click one to open it in the browser. ShowStack offers no buttons here,
+Programs from developer runtimes (Node, Python, .NET, Java, Bun, Deno, Ruby, PHP...) and local model servers (Ollama,
+LM Studio, llama.cpp, KoboldCpp) that are listening on a port but do not belong to any server ShowStack knows. To give
+a model server its own row with Start and Restart, see [[Local AI Models|Local-AI-Models]]. Click one to open it in the browser. ShowStack offers no buttons here,
 because it does not know how to start them.
 
 ## The buttons
