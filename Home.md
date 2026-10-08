@@ -1,1 +1,52 @@
-Welcome to the ShowStack wiki!
+<p align="center"><img src="https://raw.githubusercontent.com/Orangeriger1998/ShowStack/main/assets/icon-256.png" width="110" alt="ShowStack icon"></p>
+
+# ShowStack
+
+**Your whole local dev stack in one small window.**
+
+ShowStack is a floating, always-on-top widget for Windows 10 and 11. It looks at your computer and your project
+folders and shows, in one place:
+
+- every **developer tool** you have installed (languages, package managers, Git, Docker, cloud CLIs, databases,
+  editors, AI coding tools) with its version;
+- **Docker**, and whether its engine is running;
+- every **localhost server your code can start**, grouped by project, with a light that says whether it is running
+  and a button to start, restart or set it up;
+- any **other dev server** listening on a port that it does not recognise;
+- **where each project lives**, one click away in File Explorer.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Orangeriger1998/ShowStack/main/assets/screenshots/main.png" width="430" alt="ShowStack main window"></p>
+
+It is written in plain Windows PowerShell 5.1 with WPF, both of which come with Windows. There is nothing to install
+besides the folder itself, it needs no admin rights, and it never talks to the internet unless you ask it to install
+a tool.
+
+## Who it is for
+
+People who have many projects on one machine and lose track of them: the Vite site from last month, a FastAPI service,
+a docker-compose database, five copies of a template, and the dev servers an AI coding assistant started in the
+background. ShowStack answers "what do I have, what is running, how do I start it, and where is it?" without a
+terminal.
+
+## In this wiki
+
+| Page | What it covers |
+|---|---|
+| [[Installation]] | Requirements, installing, updating, uninstalling |
+| [[Using ShowStack|Using-ShowStack]] | A tour of the window: lights, buttons, groups, menus |
+| [[How Tools Are Found|How-Tools-Are-Found]] | The tool catalog, how versions are read, required tools, installing |
+| [[How Servers Are Found|How-Servers-Are-Found]] | Which folders are scanned, what files are read, ports, start/restart rules |
+| [[Settings]] | Every option in `showstack.json`, and where ShowStack keeps its state |
+| [[Claude Code|Claude-Code]] | How ShowStack works with Claude Code's preview servers and project list |
+| [[Privacy and Safety|Privacy-and-Safety]] | Exactly what it reads, writes, runs, stops and never touches |
+| [[Troubleshooting]] | Common problems and fixes |
+
+## At a glance
+
+| | |
+|---|---|
+| Platform | Windows 10 / 11 (PowerShell 5.1 + WPF, built in) |
+| Install | Copy the folder, run `Install.ps1` |
+| Network | None, except installs you confirm |
+| Detects | 95 tools; Vite, Next.js, Nuxt, Astro, Angular, CRA, webpack, Storybook, Wrangler, Expo, Node/tsx servers, Django, uvicorn/FastAPI, Flask, aiohttp, `http.server`, docker-compose, ASP.NET, Claude Code `launch.json` |
+| License | MIT |
