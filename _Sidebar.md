@@ -1,4 +1,7 @@
-<img src="https://raw.githubusercontent.com/Orangeriger1998/ShowStack/main/assets/icon-256.png" width="64" alt="ShowStack">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Orangeriger1998/ShowStack/main/assets/hero-dark.png">
+  <img src="https://raw.githubusercontent.com/Orangeriger1998/ShowStack/main/assets/hero-light.png" width="200" alt="ShowStack">
+</picture>
 
 **[[ShowStack|Home]]**
 

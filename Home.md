@@ -1,4 +1,9 @@
-<p align="center"><img src="https://raw.githubusercontent.com/Orangeriger1998/ShowStack/main/assets/icon-256.png" width="110" alt="ShowStack icon"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Orangeriger1998/ShowStack/main/assets/hero-dark.png">
+    <img src="https://raw.githubusercontent.com/Orangeriger1998/ShowStack/main/assets/hero-light.png" width="520" alt="ShowStack: a developer at a glowing laptop">
+  </picture>
+</p>
 
 # ShowStack
 
