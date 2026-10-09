@@ -58,5 +58,5 @@ terminal.
 | Platform | Windows 10 / 11 (PowerShell 5.1 + WPF, built in) |
 | Install | Copy the folder, run `Install.ps1` |
 | Network | None, except installs you confirm |
-| Detects | 97 tools, including Ollama, LM Studio and llama.cpp; local model servers (Ollama, LM Studio, llama.cpp, KoboldCpp); Vite, Next.js, Nuxt, Astro, Angular, CRA, webpack, Storybook, Wrangler, Expo, Node/tsx servers, Django, uvicorn/FastAPI, Flask, aiohttp, `http.server`, docker-compose, ASP.NET, Claude Code `launch.json` |
+| Detects | 99 tools, including Ollama, LM Studio, llama.cpp, Typst and Tectonic; local model servers (Ollama, LM Studio, llama.cpp, KoboldCpp); Vite, Next.js, Nuxt, Astro, Angular, CRA, webpack, Storybook, Wrangler, Expo, Node/tsx servers, Django, uvicorn/FastAPI, Flask, aiohttp, `http.server`, docker-compose, ASP.NET, Claude Code `launch.json` |
 | License | MIT |

@@ -1,6 +1,6 @@
 # How tools are found
 
-ShowStack ships with `tool-catalog.json`, a list of 97 developer tools and where each one usually lives. It shows a
+ShowStack ships with `tool-catalog.json`, a list of 99 developer tools and where each one usually lives. It shows a
 box for every catalog tool that is installed, plus a red box for every *required* tool that is missing.
 
 ## When it runs
@@ -37,6 +37,7 @@ so normal starts show the saved list instantly.
 | Containers & cloud | Docker, Podman, WSL, kubectl, Helm, Minikube, Terraform, Azure CLI, AWS CLI, Google Cloud, Fly.io, Vercel, Netlify, Firebase, Supabase, Wrangler, Heroku, ngrok, cloudflared |
 | Databases | PostgreSQL, MySQL, SQLite, MongoDB Shell, Redis CLI, SQL Server LocalDB, sqlcmd |
 | Editors & AI | Claude Code, Codex CLI, Gemini CLI, Copilot CLI, Aider, Ollama, LM Studio, llama.cpp, VS Code, Cursor, Windsurf, Zed, Visual Studio, Android Studio, IntelliJ IDEA, PyCharm, Neovim, Sublime Text, Notepad++, Postman |
+| Typesetting | Typst, Tectonic |
 | Build tools | Android SDK (adb), CMake, Make, Ninja, FFmpeg, Playwright |
 
 ## Required tools and installing
