@@ -23,7 +23,8 @@ you folded, the **All | Running** choice and the window position the next time i
 ### Header
 
 The ShowStack icon (also on the taskbar), the name, and a summary such as *Checked 2:04 PM - 24 tools, 2 of 8 servers running*, plus
-*N need attention* when something is red. The **-** button minimizes, the **x** button closes.
+*N need attention* when something is red. On the right: the **copy** icon (see
+[Copying your whole stack](#copying-your-whole-stack)), **-** to minimize and **x** to close.
 
 ### Splash
 
@@ -106,6 +107,50 @@ Programs from developer runtimes (Node, Python, .NET, Java, Bun, Deno, Ruby, PHP
 LM Studio, llama.cpp, KoboldCpp) that are listening on a port but do not belong to any server ShowStack knows. To give
 a model server its own row with Start and Restart, see [[Local AI Models|Local-AI-Models]]. Click one to open it in the browser. ShowStack offers no buttons here,
 because it does not know how to start them.
+
+## Copying your whole stack
+
+The **copy** icon in the header (two overlapping pages, left of the minimize button) puts a complete report of your
+setup on the clipboard in one click. The icon turns into a check mark for two seconds and a green line at the bottom
+confirms what was copied. Paste it wherever you need it: into Claude or another AI assistant when asking for help with
+your environment, into an issue or a pull request, into a document, or to a colleague setting up the same machine.
+
+The report is **Markdown**, so it is readable as plain text and shows as tables where Markdown is supported (GitHub,
+most chat tools, Claude). It always includes everything ShowStack knows, whatever is folded or filtered in the window:
+
+| Part | Contents |
+|---|---|
+| Header | Date and time, computer name, Windows edition and version, and a one-line summary |
+| Tools | Every tool found: name, version, category, status, install location (and required tools that are missing) |
+| Services | Docker and its state |
+| Servers | Grouped by project: name, status, port, URL, the exact start command, folder, and the file it was found in |
+| Other local servers | Port, URL, process and command line |
+
+Servers you hid are left out; the report says how many. Example (shortened):
+
+```markdown
+# ShowStack export
+
+Generated 2026-10-09 17:23 on DEV-PC (Microsoft Windows 11 Pro, 10.0.26200).
+Summary: 25 tools, 2 of 8 servers running.
+
+## Tools (25)
+
+| Tool | Version | Category | Status | Location |
+|---|---|---|---|---|
+| Node.js | 24.18.0 | Languages | OK | C:\Program Files\nodejs\node.exe |
+
+## Servers (2 of 8 running)
+
+### customer-portal
+
+| Server | Status | Port | URL | Start command | Folder | Found in |
+|---|---|---|---|---|---|---|
+| portal-web | Running (PID 5120) | 8020 | http://localhost:8020 | `python web.py --port 8020` | C:\dev\customer-portal | .claude\launch.json |
+```
+
+The report contains your computer name, folder paths and command lines. Look it over before posting it somewhere
+public.
 
 ## The buttons
 

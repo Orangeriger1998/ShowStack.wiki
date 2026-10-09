@@ -20,7 +20,9 @@ folders and shows, in one place:
 - every **localhost server your code can start**, grouped by project, with a light that says whether it is running
   and a button to start, restart or set it up;
 - any **other dev server** listening on a port that it does not recognise;
-- **where each project lives**, one click away in File Explorer.
+- **where each project lives**, one click away in File Explorer;
+- and, with one click, **a complete report of all of it** on your clipboard, ready to paste into an AI assistant, an
+  issue or a document.
 
 <p align="center"><img src="https://raw.githubusercontent.com/Orangeriger1998/ShowStack/main/assets/screenshots/main.png" width="430" alt="ShowStack main window"></p>
 

@@ -28,6 +28,8 @@ never calls a local model's API.
 
 ## What it writes
 
+- The clipboard, only when you click the copy icon. The report includes your computer name, folder paths and command
+  lines; nothing is sent anywhere.
 - `showstack.json` (created once, then only when you edit it).
 - Its state folder, `%LOCALAPPDATA%\ShowStack` (saved scan, hidden list, window position, server logs).
 - Desktop and Startup shortcuts, only when you run `Install.ps1`.
