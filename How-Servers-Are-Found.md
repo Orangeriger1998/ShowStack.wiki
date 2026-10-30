@@ -7,17 +7,19 @@ click **CHECK STATUS** (usually a few seconds).
 ## 1. Which folders are searched
 
 - Every folder in `projectRoots` (see [[Settings]]).
-- Every folder Claude Code has opened, read from the project list in `%USERPROFILE%\.claude.json`
-  (turn off with `"includeClaudeProjects": false`).
+- Every folder Claude Code has opened, read from the project list in `%USERPROFILE%\.claude.json` (`~/.claude.json`
+  on Linux; turn off with `"includeClaudeProjects": false`).
 
 ShowStack never sweeps your whole profile, a drive root, or Windows system folders (`Windows`, `Program Files`,
-`ProgramData`, `AppData`), even if one of them is listed.
+`ProgramData`, `AppData`), even if one of them is listed. On Linux the same goes for your home folder, `/`, system
+folders such as `/usr`, `/etc` and `/var`, and `~/.config`, `~/.local` and `~/.cache`.
 
 Inside each folder it goes up to `scanDepth` levels deep (default 5), and stops at 20,000 folders. It skips:
 
 - folders whose name starts with a dot (`.git`, `.venv`, `.next`...);
 - `node_modules`, `venv`, `env`, `__pycache__`, `dist`, `build`, `bin`, `obj`, `target`, `out`, `coverage`,
   `site-packages`, `vendor`, `packages`, `tests`, `test`, `__tests__`, `logs`, `tmp`, `temp`;
+- on Linux, `snap` and `lost+found` as well;
 - names matching `excludeFolders` (default: `*backup*`, `*archive*`, `*.bak`, `old`, `TO BE DELETED`);
 - junctions and symbolic links (no loops);
 - OneDrive (and similar) folders that exist only in the cloud. Files are opened only when they are on disk, so
@@ -53,6 +55,10 @@ is, for example `apps/web - Vite`.
 Python servers use the project's virtual environment (`.venv` or `venv`) when there is one, otherwise `python` from
 `PATH`. Test files (`test_*.py`) are ignored. `package.json` scripts written for a Linux shell (`export X=...`,
 `${VAR}`) are skipped, because Windows `npm` cannot run them.
+
+On Linux, Python servers use `.venv/bin/python` or `venv/bin/python`, otherwise `python3`, and it is the scripts
+written for the Windows shell (`set X=... &&`) that are skipped, because Linux `npm` cannot run them. A Python file
+only counts as a Flask server when it also mentions Flask, so other programs that call `app.run()` are left alone.
 
 ## 4. How the port is worked out
 
@@ -92,23 +98,32 @@ projects often share a default port such as 5173, and ShowStack tells them apart
 Compose services are running when Docker reports a container for that service started from that project's folder
 (`com.docker.compose.project.working_dir` and `com.docker.compose.service` labels).
 
+On Linux, the listening ports come from `/proc/net/tcp` and `/proc/net/tcp6` (sockets bound to localhost or to every
+address), and the program behind each one from `/proc`. A port held by another user's process, whose `/proc` entries
+ShowStack may not read, shows as *in use by another program (not yours)*.
+
 ## 6. Starting, restarting, installing
 
 **Start** runs the server's command hidden, in its project folder, through `cmd.exe` (so `npm`/`pnpm` launchers work),
 with output written to `%LOCALAPPDATA%\ShowStack\<project>-<server>.out.log` and `.err.log`. It sets `PORT` when the
 port was picked by ShowStack. It then waits up to 60 seconds for the port to open. If the server exits or never opens
-its port, the last lines of its log appear in red at the bottom of the window.
+its port, the last lines of its log appear in red at the bottom of the window. On Linux the command runs directly, in
+its own session, with the logs in `~/.local/state/showstack`.
 
 **Restart** first stops the server: the process tree on its port (`taskkill /T /F`) and the process tree ShowStack
 started last time. It waits for the port to free, then starts it again. ShowStack refuses to stop a program on the port
-that it cannot tie to this server, and says so.
+that it cannot tie to this server, and says so. On Linux it sends SIGTERM to the process group it started and to every
+descendant of the process on the port, waits three seconds, and sends SIGKILL to anything still running.
 
 **Compose services** start with `docker compose up -d <service>` and restart with `docker compose restart <service>`,
-run in the project folder. Docker must be running.
+run in the project folder. Docker must be running. On Linux, **Start** on the Docker row runs
+`systemctl --user start docker-desktop` (Docker Desktop for Linux), `systemctl --user start docker` (rootless Docker)
+or `pkexec systemctl start docker` (the system service, which asks for your password), whichever is installed.
 
 **Install** (shown when packages are missing) opens a console window in the folder with the lock file and runs that
 project's install command (`npm install`, `pnpm install`, `yarn install` or `bun install`). ShowStack decides packages
 are missing when the program the script runs (for example `vite`) has no Windows launcher (`node_modules\.bin\vite.cmd`)
-in the project or its workspace. That also catches packages installed on Linux, WSL or in an online IDE.
+in the project or its workspace. That also catches packages installed on Linux, WSL or in an online IDE. On Linux the
+file checked is `node_modules/.bin/<program>`, and the install runs in your terminal.
 
 ShowStack starts servers as separate processes, so they keep running when you close it.

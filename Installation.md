@@ -1,5 +1,8 @@
 # Installation
 
+This page covers Windows. For Linux Mint see [[Linux]]; the short version is `bash linux/install.sh` in the extracted
+folder.
+
 ## Requirements
 
 - Windows 10 or 11.
@@ -51,7 +54,8 @@ If it finds no servers, point it at your code: edit `projectRoots` in `showstack
 ## Updating
 
 Replace the files with the new version (or `git pull`). Keep your `showstack.json`; it is not part of the repository,
-so an update never overwrites it. Close and reopen ShowStack afterwards.
+so an update never overwrites it. Close and reopen ShowStack afterwards. On Linux the settings live outside the folder,
+in `~/.config/showstack`, so the same applies.
 
 ## Uninstalling
 
@@ -61,3 +65,6 @@ so an update never overwrites it. Close and reopen ShowStack afterwards.
 4. Optionally delete its state folder, `%LOCALAPPDATA%\ShowStack` (saved scan, window position, server logs).
 
 ShowStack adds no registry entries, services, scheduled tasks or firewall rules, so there is nothing else to remove.
+
+On Linux, delete the two `showstack.desktop` files, the folder, and optionally `~/.config/showstack` and
+`~/.local/state/showstack`; see [[Linux]].

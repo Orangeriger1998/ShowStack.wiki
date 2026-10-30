@@ -6,6 +6,7 @@
 **[[ShowStack|Home]]**
 
 - [[Installation]]
+- [[Linux]]
 - [[Using ShowStack|Using-ShowStack]]
 - [[How Tools Are Found|How-Tools-Are-Found]]
 - [[How Servers Are Found|How-Servers-Are-Found]]

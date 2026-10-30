@@ -22,7 +22,7 @@ you folded, the **All | Running** choice and the window position the next time i
 
 ### Header
 
-The ShowStack icon (also on the taskbar), the name, and a summary such as *Checked 2:04 PM - 24 tools, 2 of 8 servers running*, plus
+The ShowStack icon (also on the taskbar or panel), the name, and a summary such as *Checked 2:04 PM - 24 tools, 2 of 8 servers running*, plus
 *N need attention* when something is red. On the right: the **copy** icon (see
 [Copying your whole stack](#copying-your-whole-stack)), **-** to minimize and **x** to close.
 
@@ -37,7 +37,8 @@ When ShowStack opens, and when you click **Rescan tools**, the lists are replace
 
 A small box for each developer tool found on the computer. Hover a box to see its version, category and location.
 
-- Click **Git Bash**, **VS Code**, **Visual Studio** and other apps to open them.
+- Click **Git Bash**, **VS Code**, **Visual Studio** and other apps to open them. On Linux, **Terminal** opens your
+  terminal in `shellFolder`.
 - A red box is a required tool that is missing. Click it, confirm, and ShowStack installs it in a window you can
   watch.
 - Click the **TOOLS** heading to fold the boxes away when you don't need them.
@@ -50,7 +51,9 @@ See [[How Tools Are Found|How-Tools-Are-Found]].
 
 **Docker**: green when the engine runs; yellow with **Start** when Docker Desktop is installed but stopped (Start
 launches it and waits up to two minutes); yellow *starting* while it boots; red when Docker Desktop cannot start (see
-[[Troubleshooting]]). The row only appears when Docker is installed.
+[[Troubleshooting]]). The row only appears when Docker is installed. On Linux, **Start** starts the Docker service
+(asking for your password), rootless Docker or Docker Desktop for Linux, whichever you have, and a red row with
+*permission denied* means your user is not in the `docker` group.
 
 ### Servers
 
@@ -73,8 +76,8 @@ The switch only changes the view. It never starts or stops anything.
   problem, or was registered by Claude Code;
 - the light is green if anything in it runs, red if anything has a problem, otherwise yellow;
 - *2 of 3 running* counts its servers;
-- the **folder icon** opens the project folder in File Explorer. This is the folder to delete if you want the whole
-  project gone.
+- the **folder icon** opens the project folder in File Explorer, or in your file manager on Linux (Nemo, Caja,
+  Thunar...). This is the folder to delete if you want the whole project gone.
 
 **Server rows**:
 
@@ -94,8 +97,8 @@ What the detail text means:
 | Running (PID 1234, probably this one) | The port is held by the right kind of program and no other known server uses that port | Restart |
 | Stopped | Nothing is on its port | Start |
 | (port picked by ShowStack) | The code only reads a `PORT` variable; ShowStack gave it a fixed port and sets `PORT` when starting it | Start |
-| Packages not installed for Windows | `node_modules` is missing, or was installed on Linux/WSL (no Windows launchers) | Install |
-| Port N is in use by node.exe | Another program, often another project's server on the same default port, holds the port | none |
+| Packages not installed | `node_modules` is missing; on Windows, also when it was installed on Linux/WSL (no Windows launchers) | Install |
+| Port N is in use by node.exe (`node` on Linux) | Another program, often another project's server on the same default port, holds the port | none |
 | Needs Docker | A compose service, and Docker is not running | none |
 
 **Right-click a server** to *Hide from list* (for copies and old experiments) or *Open folder*. When servers are
@@ -120,7 +123,7 @@ most chat tools, Claude). It always includes everything ShowStack knows, whateve
 
 | Part | Contents |
 |---|---|
-| Header | Date and time, computer name, Windows edition and version, and a one-line summary |
+| Header | Date and time, computer name, Windows edition and version (on Linux, the distribution and kernel), and a one-line summary |
 | Tools | Every tool found: name, version, category, status, install location (and required tools that are missing) |
 | Services | Docker and its state |
 | Servers | Grouped by project: name, status, port, URL, the exact start command, folder, and the file it was found in |
@@ -165,7 +168,7 @@ appears there in red, for example the last lines of a server's error log.
 
 ## Installing a project's packages
 
-A yellow **Install** button means the project's packages are missing. Click it: a console window opens in the project
-folder and runs the right command for that project (`npm install`, `pnpm install`, `yarn install` or `bun install`,
+A yellow **Install** button means the project's packages are missing. Click it: a console window (your terminal on
+Linux) opens in the project folder and runs the right command for that project (`npm install`, `pnpm install`, `yarn install` or `bun install`,
 chosen from its lock file). When it finishes, press Enter to close it; ShowStack checks again and the row should offer
 **Start**.
